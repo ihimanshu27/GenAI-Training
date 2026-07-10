@@ -19,7 +19,7 @@ project_client.get_openai_client
 #Open AI Client
 openai_client = OpenAI(
     base_url="https://cloudai-day2-resource.openai.azure.com/openai/v1",
-    api_key="AN8jz85PsfKGw4GxGwdVlxAxEWDHGg5khg0mS9i3W1RPupb0Yb6iJQQJ99CGACHYHv6XJ3w3AAAAACOGwBRl"
+    api_key="x"
 )
 
 print(f"Chat Assistant: Hi! How can I help you. Tyep 'bye' to end the chat")
