@@ -1,0 +1,218 @@
+
+````code
+import pandas as pd
+
+# Load the dataset
+path = "/mnt/data/assistant-F2WWP9C7qrxAtBWhnVvvnE-House_Rent_Dataset.csv"
+df = pd.read_csv(path)
+
+# Show basic info about columns and a preview
+df.columns.tolist(), df.head(3)
+````
+
+````output
+(['Posted On',
+  'BHK',
+  'Rent',
+  'Size',
+  'Floor',
+  'Area Type',
+  'Area Locality',
+  'City',
+  'Furnishing Status',
+  'Tenant Preferred',
+  'Bathroom',
+  'Point of Contact'],
+     Posted On  BHK   Rent  Size            Floor   Area Type  \
+ 0  2022-05-18    2  10000  1100  Ground out of 2  Super Area   
+ 1  2022-05-13    2  20000   800       1 out of 3  Super Area   
+ 2  2022-05-16    2  17000  1000       1 out of 3  Super Area   
+ 
+               Area Locality     City Furnishing Status  Tenant Preferred  \
+ 0                    Bandel  Kolkata       Unfurnished  Bachelors/Family   
+ 1  Phool Bagan, Kankurgachi  Kolkata    Semi-Furnished  Bachelors/Family   
+ 2   Salt Lake City Sector 2  Kolkata    Semi-Furnished  Bachelors/Family   
+ 
+    Bathroom Point of Contact  
+ 0         2    Contact Owner  
+ 1         1    Contact Owner  
+ 2         1    Contact Owner  )
+````
+
+````code
+sorted(df['City'].unique().tolist())
+````
+
+````output
+['Bangalore', 'Chennai', 'Delhi', 'Hyderabad', 'Kolkata', 'Mumbai']
+````
+
+````code
+# Filter for Delhi, 2 BHK, 2 bathrooms, fully furnished
+criteria = (
+    (df['City'].str.lower() == 'delhi') &
+    (df['BHK'] == 2) &
+    (df['Bathroom'] == 2) &
+    (df['Furnishing Status'].str.lower() == 'furnished')
+)
+matches = df[criteria].copy()
+
+summary = {
+    "count": len(matches),
+    "rent_min": matches['Rent'].min() if len(matches) else None,
+    "rent_max": matches['Rent'].max() if len(matches) else None,
+    "rent_median": matches['Rent'].median() if len(matches) else None,
+    "size_median": matches['Size'].median() if len(matches) else None
+}
+summary, matches.head(10)
+````
+
+````output
+({'count': 24,
+  'rent_min': 10000,
+  'rent_max': 150000,
+  'rent_median': 31000.0,
+  'size_median': 900.0},
+        Posted On  BHK    Rent  Size       Floor    Area Type  \
+ 2495  2022-05-10    2   45000   900  2 out of 4   Super Area   
+ 2496  2022-05-04    2   27000   900  4 out of 4  Carpet Area   
+ 2512  2022-05-10    2   52000  1125  2 out of 5   Super Area   
+ 2522  2022-07-03    2   22000   800  3 out of 3   Super Area   
+ 2547  2022-07-04    2   45000  1000  2 out of 3   Super Area   
+ 2583  2022-07-07    2   25000   750  1 out of 4  Carpet Area   
+ 2598  2022-06-14    2  150000  1200  2 out of 3  Carpet Area   
+ 2604  2022-05-05    2   12000    75  2 out of 4   Super Area   
+ 2619  2022-05-23    2   95000  2700  1 out of 3   Super Area   
+ 2638  2022-04-29    2   40000  1100  2 out of 4   Super Area   
+ 
+                         Area Locality   City Furnishing Status  \
+ 2495                   Lajpat Nagar 1  Delhi         Furnished   
+ 2496            RWA triveni residents  Delhi         Furnished   
+ 2512                            Saket  Delhi         Furnished   
+ 2522                      Chhattarpur  Delhi         Furnished   
+ 2547  Kailash Colony, Greater Kailash  Delhi         Furnished   
+ 2583                       Karol Bagh  Delhi         Furnished   
+ 2598                Greater Kailash 1  Delhi         Furnished   
+ 2604                         Mehrauli  Delhi         Furnished   
+ 2619                Greater Kailash 2  Delhi         Furnished   
+ 2638  Kailash Colony, Greater Kailash  Delhi         Furnished   
+ 
+       Tenant Preferred  Bathroom Point of Contact  
+ 2495  Bachelors/Family         2    Contact Owner  
+ 2496  Bachelors/Family         2    Contact Owner  
+ 2512  Bachelors/Family         2    Contact Owner  
+ 2522  Bachelors/Family         2    Contact Owner  
+ 2547  Bachelors/Family         2    Contact Owner  
+ 2583         Bachelors         2    Contact Agent  
+ 2598         Bachelors         2    Contact Owner  
+ 2604  Bachelors/Family         2    Contact Owner  
+ 2619  Bachelors/Family         2    Contact Agent  
+ 2638  Bachelors/Family         2    Contact Owner  )
+````
+
+````code
+import numpy as np
+
+if len(matches):
+    p25 = np.percentile(matches['Rent'], 25)
+    p75 = np.percentile(matches['Rent'], 75)
+    p10 = np.percentile(matches['Rent'], 10)
+    p90 = np.percentile(matches['Rent'], 90)
+    stats = {"p10": int(p10), "p25": int(p25), "median": int(matches['Rent'].median()), "p75": int(p75), "p90": int(p90)}
+else:
+    stats = {}
+stats
+````
+
+````output
+{'p10': 12600, 'p25': 22750, 'median': 31000, 'p75': 41250, 'p90': 49899}
+````
+
+````code
+# Select top 10 comparable properties by size nearest to median size (900), then by rent proximity to median
+if len(matches):
+    median_size = matches['Size'].median()
+    median_rent = matches['Rent'].median()
+    matches['size_diff'] = (matches['Size'] - median_size).abs()
+    matches['rent_diff'] = (matches['Rent'] - median_rent).abs()
+    top10 = matches.sort_values(['size_diff', 'rent_diff']).head(10).copy()
+    # Select and rename key columns
+    top10_view = top10[['Area Locality', 'City', 'BHK', 'Bathroom', 'Size', 'Furnishing Status', 'Floor', 'Rent', 'Posted On']].rename(columns={
+        'Area Locality': 'Locality',
+        'Furnishing Status': 'Furnishing'
+    })
+    # Save to file for download
+    out_path = "/mnt/data/delhi_2bhk_2bath_furnished_top10.csv"
+    top10_view.to_csv(out_path, index=False)
+    (top10_view, out_path)
+else:
+    ("No matches found", None)
+````
+
+````code
+top10_view
+````
+
+````output
+                                         Locality   City  BHK  Bathroom  Size  \
+2874                                 Lajpat Nagar  Delhi    2         2   900   
+2496                        RWA triveni residents  Delhi    2         2   900   
+2903  DDA Flats Block B3, Keshav Puram, Tri Nagar  Delhi    2         2   900   
+2868                                  Vasant Kunj  Delhi    2         2   900   
+2495                               Lajpat Nagar 1  Delhi    2         2   900   
+2522                                  Chhattarpur  Delhi    2         2   800   
+2916                            Greater Kailash 2  Delhi    2         2  1000   
+2547              Kailash Colony, Greater Kailash  Delhi    2         2  1000   
+2957              Arjun Nagar, Safdarjung Enclave  Delhi    2         2   750   
+2583                                   Karol Bagh  Delhi    2         2   750   
+
+     Furnishing            Floor   Rent   Posted On  
+2874  Furnished  Ground out of 4  32000  2022-07-06  
+2496  Furnished       4 out of 4  27000  2022-05-04  
+2903  Furnished       2 out of 3  23000  2022-05-31  
+2868  Furnished  Ground out of 3  40000  2022-06-02  
+2495  Furnished       2 out of 4  45000  2022-05-10  
+2522  Furnished       3 out of 3  22000  2022-07-03  
+2916  Furnished       3 out of 3  40000  2022-05-25  
+2547  Furnished       2 out of 3  45000  2022-07-04  
+2957  Furnished       2 out of 4  30000  2022-05-22  
+2583  Furnished       1 out of 4  25000  2022-07-07  
+````
+Estimated Rent:
+₹23,000 - ₹41,000 per month
+
+Reasoning:
+- I searched historical listings for Delhi (Delhi NCR proxy in this dataset) matching:
+  - 2 BHK
+  - 2 bathrooms
+  - Fully furnished
+- 24 comparable records were found. Typical sizes ranged 750–1,100 sq ft, with most on low to mid floors.
+- Rents among exact matches span ₹10,000–₹1,50,000 due to locality/size extremes. To give a realistic estimate, I used the interquartile range (25th–75th percentile) of the matched sample:
+  - 25th percentile ≈ ₹22,750
+  - Median ≈ ₹31,000
+  - 75th percentile ≈ ₹41,250
+- Key factors moving the price:
+  - Locality: Premium areas like Greater Kailash, Vasant Kunj, and Lajpat Nagar skew higher; Chhattarpur/Keshav Puram skew lower.
+  - Size: Listings around 900–1,000 sq ft tend toward the median-upper range; smaller (750 sq ft) trend lower.
+  - Floor and building type: Mostly low-rise; higher floors or newer buildings can push higher.
+  - Furnishing and bathrooms are aligned with your request, supporting the mid-to-upper pricing within Delhi.
+
+Top 10 comparable results (sample):
+1) Lajpat Nagar, 2 BHK, 2 Bath, 900 sq ft, Furnished, Ground/4 – ₹32,000
+2) RWA Triveni Residents, 2 BHK, 2 Bath, 900 sq ft, Furnished, 4/4 – ₹27,000
+3) DDA Flats B3 Keshav Puram Tri Nagar, 2 BHK, 2 Bath, 900 sq ft, Furnished, 2/3 – ₹23,000
+4) Vasant Kunj, 2 BHK, 2 Bath, 900 sq ft, Furnished, Ground/3 – ₹40,000
+5) Lajpat Nagar 1, 2 BHK, 2 Bath, 900 sq ft, Furnished, 2/4 – ₹45,000
+6) Chhattarpur, 2 BHK, 2 Bath, 800 sq ft, Furnished, 3/3 – ₹22,000
+7) Greater Kailash 2, 2 BHK, 2 Bath, 1000 sq ft, Furnished, 3/3 – ₹40,000
+8) Kailash Colony (Greater Kailash), 2 BHK, 2 Bath, 1000 sq ft, Furnished, 2/3 – ₹45,000
+9) Arjun Nagar, Safdarjung Enclave, 2 BHK, 2 Bath, 750 sq ft, Furnished, 2/4 – ₹30,000
+10) Karol Bagh, 2 BHK, 2 Bath, 750 sq ft, Furnished, 1/4 – ₹25,000
+
+You can download the full top-10 comparables here:
+[Download the CSV](sandbox:/mnt/data/delhi_2bhk_2bath_furnished_top10.csv)
+
+Confidence:
+Medium
+- Strengths: Exact matches on BHK, bathrooms, and furnishing with multiple Delhi localities.
+- Limitations: Dataset city granularity is Delhi-only (no separate Noida/Gurgaon/Ghaziabad entries), and rents vary widely by micro-locality, building amenities, and exact size/floor. Providing your target locality and approximate size would tighten the range.
