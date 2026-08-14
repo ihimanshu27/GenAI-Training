@@ -1,0 +1,9 @@
+{
+  "name": "calculator-lab3",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Basic calculator tests",
+  "scripts": {
+    "test": "node --test"
+  }
+}

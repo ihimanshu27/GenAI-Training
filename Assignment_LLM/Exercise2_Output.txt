@@ -1,0 +1,187 @@
+(.venv) ubuntu@ip-172-31-37-165:~/Desktop/Assignment$ python Exercise2.py 
+===== QUERY 1 =====
+Enter your first question: What is Generative AI?
+
+===== FULL JSON RESPONSE =====
+{'id': 'chatcmpl-c1e5fa02-60fd-4256-9241-dfa9a6a155f8', 'created': 1782300491, 'model': 'global.anthropic.claude-sonnet-4-6', 'object': 'chat.completion', 'choices': [{'finish_reason': 'stop', 'index': 0, 'message': {'content': '# Generative AI\n\nGenerative AI is a type of artificial intelligence that can **create new content** — such as text, images, audio, video, or code — based on patterns learned from training data.\n\n## How It Works\n- It learns from **large datasets** to understand patterns and structures\n- Uses that knowledge to **generate new, original outputs**\n- Responds to inputs called **"prompts"**\n\n## Key Technologies\n| Technology | Examples |\n|------------|---------|\n| Large Language Models (LLMs) | ChatGPT, Claude, Gemini |\n| Image Generation | DALL-E, Midjourney, Stable Diffusion |\n| Audio/Music | Suno, ElevenLabs |\n| Video Generation | Sora, Runway |\n\n## What It Can Do\n- ✍️ Write text, essays, stories\n-  Generate and debug code\n-  Create images and artwork\n- ️ Synthesize speech\n-  Summarize and analyze data\n\n## Key Characteristics\n- **Creative** — produces novel outputs, not just retrieved data\n- **Versatile** — works across many content types\n- **Probabilistic** — outputs can vary even with the same input\n\n## Common Use Cases\n- Content creation\n- Customer service (chatbots)\n- Software development\n- Education and research\n- Healthcare and business automation\n\nWould you like to dive deeper into any specific aspect?', 'role': 'assistant'}}], 'usage': {'completion_tokens': 337, 'prompt_tokens': 21, 'total_tokens': 358, 'completion_tokens_details': {'reasoning_tokens': 0, 'text_tokens': 337}, 'prompt_tokens_details': {'cached_tokens': 0, 'cache_creation_tokens': 0}, 'cache_creation_input_tokens': 0, 'cache_read_input_tokens': 0}}
+
+===== ASSISTANT REPLY =====
+# Generative AI
+
+Generative AI is a type of artificial intelligence that can **create new content** — such as text, images, audio, video, or code — based on patterns learned from training data.
+
+## How It Works
+- It learns from **large datasets** to understand patterns and structures
+- Uses that knowledge to **generate new, original outputs**
+- Responds to inputs called **"prompts"**
+
+## Key Technologies
+| Technology | Examples |
+|------------|---------|
+| Large Language Models (LLMs) | ChatGPT, Claude, Gemini |
+| Image Generation | DALL-E, Midjourney, Stable Diffusion |
+| Audio/Music | Suno, ElevenLabs |
+| Video Generation | Sora, Runway |
+
+## What It Can Do
+- ✍️ Write text, essays, stories
+-  Generate and debug code
+-  Create images and artwork
+- ️ Synthesize speech
+-  Summarize and analyze data
+
+## Key Characteristics
+- **Creative** — produces novel outputs, not just retrieved data
+- **Versatile** — works across many content types
+- **Probabilistic** — outputs can vary even with the same input
+
+## Common Use Cases
+- Content creation
+- Customer service (chatbots)
+- Software development
+- Education and research
+- Healthcare and business automation
+
+Would you like to dive deeper into any specific aspect?
+
+==================================================
+===== QUERY 2 =====
+Enter your second question: How does Generative AI help software developers?
+
+===== FULL JSON RESPONSE =====
+{'id': 'chatcmpl-a36cba41-c0c7-460f-862b-69abe2fd84b0', 'created': 1782300522, 'model': 'global.anthropic.claude-sonnet-4-6', 'object': 'chat.completion', 'choices': [{'finish_reason': 'stop', 'index': 0, 'message': {'content': "# How Generative AI Helps Software Developers\n\nGenerative AI has become a valuable tool for developers across many aspects of the software development lifecycle. Here's a breakdown:\n\n## Code Writing & Assistance\n- **Code completion** – Suggests code as you type (e.g., GitHub Copilot)\n- **Code generation** – Converts natural language descriptions into working code\n- **Boilerplate reduction** – Quickly generates repetitive or standard code structures\n- **Multiple language support** – Helps developers work in unfamiliar languages\n\n## Debugging & Problem Solving\n- **Bug identification** – Spots errors and explains why they occur\n- **Fix suggestions** – Recommends solutions to broken code\n- **Error message interpretation** – Explains cryptic error messages clearly\n\n## Learning & Documentation\n- **Explains complex code** – Breaks down what unfamiliar code does\n- **Generates documentation** – Writes comments and README files\n- **Teaches new concepts** – Acts as an on-demand tutor\n\n## Testing\n- **Generates unit tests** – Creates test cases automatically\n- **Identifies edge cases** – Suggests scenarios developers might miss\n\n## Productivity Gains\n- **Faster prototyping** – Quickly builds proof-of-concept applications\n- **Code refactoring** – Suggests cleaner or more efficient alternatives\n- **Reduces context switching** – Answers questions without leaving the IDE\n\n## Popular Tools\n| Tool | Primary Use |\n|------|------------|\n| GitHub Copilot | Code completion |\n| ChatGPT/Claude | Problem solving, explanation |\n| Cursor | AI-native code editor |\n| Amazon CodeWhisperer | AWS-focused coding |\n\n## Key Considerations\n- ⚠️ **Code should always be reviewed** – AI can produce incorrect or insecure code\n- ⚠️ **Security awareness** – Generated code may have vulnerabilities\n- ✅ **Best used as an assistant**, not a replacement for developer judgment\n\nOverall, Generative AI significantly **reduces repetitive work** and helps developers **focus on higher-level problem solving**.", 'role': 'assistant'}}], 'usage': {'completion_tokens': 477, 'prompt_tokens': 24, 'total_tokens': 501, 'completion_tokens_details': {'reasoning_tokens': 0, 'text_tokens': 477}, 'prompt_tokens_details': {'cached_tokens': 0, 'cache_creation_tokens': 0}, 'cache_creation_input_tokens': 0, 'cache_read_input_tokens': 0}}
+
+===== ASSISTANT REPLY =====
+# How Generative AI Helps Software Developers
+
+Generative AI has become a valuable tool for developers across many aspects of the software development lifecycle. Here's a breakdown:
+
+## Code Writing & Assistance
+- **Code completion** – Suggests code as you type (e.g., GitHub Copilot)
+- **Code generation** – Converts natural language descriptions into working code
+- **Boilerplate reduction** – Quickly generates repetitive or standard code structures
+- **Multiple language support** – Helps developers work in unfamiliar languages
+
+## Debugging & Problem Solving
+- **Bug identification** – Spots errors and explains why they occur
+- **Fix suggestions** – Recommends solutions to broken code
+- **Error message interpretation** – Explains cryptic error messages clearly
+
+## Learning & Documentation
+- **Explains complex code** – Breaks down what unfamiliar code does
+- **Generates documentation** – Writes comments and README files
+- **Teaches new concepts** – Acts as an on-demand tutor
+
+## Testing
+- **Generates unit tests** – Creates test cases automatically
+- **Identifies edge cases** – Suggests scenarios developers might miss
+
+## Productivity Gains
+- **Faster prototyping** – Quickly builds proof-of-concept applications
+- **Code refactoring** – Suggests cleaner or more efficient alternatives
+- **Reduces context switching** – Answers questions without leaving the IDE
+
+## Popular Tools
+| Tool | Primary Use |
+|------|------------|
+| GitHub Copilot | Code completion |
+| ChatGPT/Claude | Problem solving, explanation |
+| Cursor | AI-native code editor |
+| Amazon CodeWhisperer | AWS-focused coding |
+
+## Key Considerations
+- ⚠️ **Code should always be reviewed** – AI can produce incorrect or insecure code
+- ⚠️ **Security awareness** – Generated code may have vulnerabilities
+- ✅ **Best used as an assistant**, not a replacement for developer judgment
+
+Overall, Generative AI significantly **reduces repetitive work** and helps developers **focus on higher-level problem solving**.
+
+==================================================
+
+===== RESPONSE COMPARISON =====
+Question 1:  What is Generative AI?
+Question 2:  How does Generative AI help software developers?
+
+Response 1:
+# Generative AI
+
+Generative AI is a type of artificial intelligence that can **create new content** — such as text, images, audio, video, or code — based on patterns learned from training data.
+
+## How It Works
+- It learns from **large datasets** to understand patterns and structures
+- Uses that knowledge to **generate new, original outputs**
+- Responds to inputs called **"prompts"**
+
+## Key Technologies
+| Technology | Examples |
+|------------|---------|
+| Large Language Models (LLMs) | ChatGPT, Claude, Gemini |
+| Image Generation | DALL-E, Midjourney, Stable Diffusion |
+| Audio/Music | Suno, ElevenLabs |
+| Video Generation | Sora, Runway |
+
+## What It Can Do
+- ✍️ Write text, essays, stories
+-  Generate and debug code
+-  Create images and artwork
+- ️ Synthesize speech
+-  Summarize and analyze data
+
+## Key Characteristics
+- **Creative** — produces novel outputs, not just retrieved data
+- **Versatile** — works across many content types
+- **Probabilistic** — outputs can vary even with the same input
+
+## Common Use Cases
+- Content creation
+- Customer service (chatbots)
+- Software development
+- Education and research
+- Healthcare and business automation
+
+Would you like to dive deeper into any specific aspect?
+
+Response 2:
+# How Generative AI Helps Software Developers
+
+Generative AI has become a valuable tool for developers across many aspects of the software development lifecycle. Here's a breakdown:
+
+## Code Writing & Assistance
+- **Code completion** – Suggests code as you type (e.g., GitHub Copilot)
+- **Code generation** – Converts natural language descriptions into working code
+- **Boilerplate reduction** – Quickly generates repetitive or standard code structures
+- **Multiple language support** – Helps developers work in unfamiliar languages
+
+## Debugging & Problem Solving
+- **Bug identification** – Spots errors and explains why they occur
+- **Fix suggestions** – Recommends solutions to broken code
+- **Error message interpretation** – Explains cryptic error messages clearly
+
+## Learning & Documentation
+- **Explains complex code** – Breaks down what unfamiliar code does
+- **Generates documentation** – Writes comments and README files
+- **Teaches new concepts** – Acts as an on-demand tutor
+
+## Testing
+- **Generates unit tests** – Creates test cases automatically
+- **Identifies edge cases** – Suggests scenarios developers might miss
+
+## Productivity Gains
+- **Faster prototyping** – Quickly builds proof-of-concept applications
+- **Code refactoring** – Suggests cleaner or more efficient alternatives
+- **Reduces context switching** – Answers questions without leaving the IDE
+
+## Popular Tools
+| Tool | Primary Use |
+|------|------------|
+| GitHub Copilot | Code completion |
+| ChatGPT/Claude | Problem solving, explanation |
+| Cursor | AI-native code editor |
+| Amazon CodeWhisperer | AWS-focused coding |
+
+## Key Considerations
+- ⚠️ **Code should always be reviewed** – AI can produce incorrect or insecure code
+- ⚠️ **Security awareness** – Generated code may have vulnerabilities
+- ✅ **Best used as an assistant**, not a replacement for developer judgment
+
+Overall, Generative AI significantly **reduces repetitive work** and helps developers **focus on higher-level problem solving**

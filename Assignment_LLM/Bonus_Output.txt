@@ -1,0 +1,190 @@
+(.venv) ubuntu@ip-172-31-37-165:~/Desktop/Assignment$ python Bonus.py 
+Enter your question: How do transformers understand language?
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|████████████████████████████████████████████████████████████████████| 103/103 [00:00<00:00, 2594.97it/s]
+
+Similarity Scores:
+
+Explain Generative AI --> 0.3292
+What is Machine Learning --> 0.1363
+Describe Transformers in NLP --> 0.6869
+What are Text Embeddings? --> 0.2674
+
+Most Similar Prompt: 
+Describe Transformers in NLP
+
+LLM Response:
+
+# Transformers in NLP
+
+## What is a Transformer?
+
+A Transformer is a **deep learning architecture** introduced in the 2017 paper *"Attention Is All You Need"* (Vaswani et al.). It revolutionized NLP by replacing recurrent networks (RNNs/LSTMs) with a mechanism called **self-attention**.
+
+---
+
+## Core Problems It Solved
+
+| Problem | RNN/LSTM | Transformer |
+|---|---|---|
+| Long-range dependencies | Struggled | Handles well |
+| Parallelization | Sequential (slow) | Fully parallel |
+| Training speed | Slow | Much faster |
+| Scalability | Limited | Highly scalable |
+
+---
+
+## Key Components
+
+### 1. **Input Embeddings + Positional Encoding**
+- Words are converted to **vector embeddings**
+- Since Transformers have no recurrence, **positional encodings** are added to preserve word order
+```
+Input = Word Embedding + Positional Encoding
+```
+
+---
+
+### 2. **Self-Attention Mechanism**
+The core innovation — allows each word to **attend to every other word** in the sequence.
+
+**Steps:**
+- Each word creates three vectors:
+  - **Q** (Query) — *"What am I looking for?"*
+  - **K** (Key) — *"What do I contain?"*
+  - **V** (Value) — *"What do I offer?"*
+
+**Formula:**
+```
+Attention(Q, K, V) = softmax(QKᵀ / √dk) × V
+```
+- `QKᵀ` → computes similarity scores
+- `√dk` → scaling factor to stabilize gradients
+- `softmax` → converts scores to probabilities (weights)
+- Multiply by `V` → weighted sum of values
+
+**Example:**
+```
+"The animal didn't cross the street because it was tired"
+         ↑
+   "it" attends strongly to "animal" — resolves coreference
+```
+
+---
+
+### 3. **Multi-Head Attention**
+- Runs **multiple attention operations in parallel**
+- Each "head" learns different types of relationships
+```
+MultiHead(Q,K,V) = Concat(head₁, head₂, ..., headₙ) × Wᴼ
+```
+- One head might learn syntax, another semantics, another coreference
+
+---
+
+### 4. **Feed-Forward Network (FFN)**
+- Applied to each position **independently**
+- Two linear layers with a ReLU activation
+```
+FFN(x) = max(0, xW₁ + b₁)W₂ + b₂
+```
+
+---
+
+### 5. **Add & Normalize (Residual Connections)**
+- **Residual connections** prevent vanishing gradients
+- **Layer normalization** stabilizes training
+```
+Output = LayerNorm(x + Sublayer(x))
+```
+
+---
+
+## Overall Architecture
+
+```
+┌─────────────────────────────────┐
+│         ENCODER STACK           │
+│  ┌───────────────────────────┐  │
+│  │  Multi-Head Self-Attention │  │
+│  │  Add & Norm               │  │
+│  │  Feed-Forward Network     │  │
+│  │  Add & Norm               │  │
+│  └───────────────────────────┘  │
+│         (N layers)              │
+└────────────────┬────────────────┘
+                 │ Context
+┌────────────────▼────────────────┐
+│         DECODER STACK           │
+│  ┌───────────────────────────┐  │
+│  │  Masked Self-Attention    │  │
+│  │  Cross-Attention          │  │  ← attends to encoder output
+│  │  Feed-Forward Network     │  │
+│  │  Add & Norm               │  │
+│  └───────────────────────────┘  │
+│         (N layers)              │
+└─────────────────────────────────┘
+```
+
+### Encoder
+- Reads the **full input** simultaneously
+- Builds rich contextual representations
+
+### Decoder
+- Generates output **token by token**
+- Uses **masked attention** (can't see future tokens)
+- Uses **cross-attention** to focus on encoder output
+
+---
+
+## Types of Transformer Models
+
+| Type | Architecture | Examples | Best For |
+|---|---|---|---|
+| **Encoder-only** | Encoder | BERT, RoBERTa | Classification, NER, Q&A |
+| **Decoder-only** | Decoder | GPT-3, GPT-4 | Text generation |
+| **Encoder-Decoder** | Both | T5, BART | Translation, Summarization |
+
+---
+
+## Training Approaches
+
+### Pre-training
+- Train on **massive text corpora**
+- Tasks like **Masked Language Modeling** (BERT) or **Next Token Prediction** (GPT)
+
+### Fine-tuning
+- Adapt pre-trained model to **specific tasks**
+- Requires much less data and compute
+
+---
+
+## Attention Complexity
+
+```
+Time & Space: O(n²)  where n = sequence length
+```
+This quadratic scaling is a known limitation for very long sequences → led to innovations like **Sparse Attention**, **Longformer**, **Flash Attention**
+
+---
+
+## Real-World Applications
+
+-  **Machine Translation** (Google Translate)
+-  **Text Summarization**
+-  **Chatbots** (ChatGPT, Claude)
+-  **Search Engines** (Google BERT)
+-  **Code Generation** (GitHub Copilot)
+- ❓ **Question Answering**
+- ️ **Named Entity Recognition**
+
+---
+
+## Why Transformers Dominate NLP
+
+1. **Parallelizable** → trains faster on GPUs/TPUs
+2. **Scalable** → performance improves with more data & parameters
+3. **Transfer learning** → one model, many tasks
+4. **Long-range context** → understands relationships across entire documents
+
+> Transformers are the foundation of modern AI — not just NLP, but also vision (ViT), audio (Whisper), and multimodal models (CLIP, GPT-4V).

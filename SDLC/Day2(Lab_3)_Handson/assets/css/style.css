@@ -1,0 +1,184 @@
+/* Theme color tokens used across the calculator UI */
+:root {
+  /* Background gradient colors */
+  --bg-1: #f7f3ea;
+  --bg-2: #dce7f8;
+
+  /* Main panel and depth */
+  --panel: rgba(17, 29, 44, 0.9);
+  --panel-shadow: rgba(13, 20, 33, 0.32);
+
+  /* Text colors */
+  --text-main: #f6f7fa;
+  --text-muted: #9eb3ca;
+
+  /* Number key colors */
+  --num: #203247;
+  --num-hover: #2a425d;
+
+  /* Function key colors (AC / DEL) */
+  --fn: #3a2f48;
+  --fn-hover: #4b3d5e;
+
+  /* Operator key colors (+ - * /) */
+  --op: #b35835;
+  --op-hover: #cf6a43;
+
+  /* Equals key colors */
+  --eq: #0f8f7b;
+  --eq-hover: #14aa91;
+}
+
+/* Better box model sizing for layout predictability */
+* {
+  box-sizing: border-box;
+}
+
+/* Full-page decorative background */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.55), transparent 40%),
+    radial-gradient(circle at 88% 80%, rgba(255, 255, 255, 0.45), transparent 35%),
+    linear-gradient(140deg, var(--bg-1), var(--bg-2));
+}
+
+/* Centers calculator horizontally and vertically */
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* Main calculator card */
+.calculator {
+  width: min(380px, 100%);
+  padding: 18px;
+  border-radius: 24px;
+  background: var(--panel);
+  box-shadow: 0 18px 45px var(--panel-shadow);
+  backdrop-filter: blur(6px);
+  animation: rise-in 380ms ease-out;
+}
+
+/* Screen container with history and result */
+.display {
+  min-height: 120px;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+  background: rgba(10, 16, 27, 0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  word-wrap: break-word;
+  overflow: hidden;
+}
+
+/* Small text area for previous expression */
+.history {
+  min-height: 24px;
+  text-align: right;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Main calculator value display */
+.screen {
+  text-align: right;
+  font-size: clamp(1.75rem, 6vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* 4-column keypad grid */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* Base style for all buttons */
+.key {
+  border: 0;
+  border-radius: 14px;
+  min-height: 58px;
+  color: var(--text-main);
+  font-size: 1.15rem;
+  font-weight: 600;
+  background: var(--num);
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease;
+}
+
+/* Hover feedback for number keys */
+.key:hover {
+  background: var(--num-hover);
+}
+
+/* Press feedback */
+.key:active {
+  transform: scale(0.97);
+}
+
+/* Function keys (AC, DEL) */
+.key-fn {
+  background: var(--fn);
+}
+
+.key-fn:hover {
+  background: var(--fn-hover);
+}
+
+/* Operator keys */
+.key-op {
+  background: var(--op);
+}
+
+.key-op:hover {
+  background: var(--op-hover);
+}
+
+/* Equals key spans two rows */
+.key-equals {
+  grid-row: span 2;
+  background: var(--eq);
+}
+
+.key-equals:hover {
+  background: var(--eq-hover);
+}
+
+/* Zero key spans two columns */
+.key-zero {
+  grid-column: span 2;
+}
+
+/* Small-screen tweaks for tighter layout */
+@media (max-width: 420px) {
+  .calculator {
+    border-radius: 18px;
+    padding: 14px;
+  }
+
+  .key {
+    min-height: 54px;
+    border-radius: 12px;
+  }
+}
+
+/* Entry animation for calculator card */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

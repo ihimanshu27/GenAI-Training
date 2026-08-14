@@ -1,0 +1,20 @@
+Generative Ai is a type of Artificial Intelligence that creates new content such as text, images, audio and code.
+
+Large Language Models (LLMs) are deep learning models trained on massive amounts of text data to understand and generate human Language.
+
+Embeddings are numerical vector representations of text that capture semantic meaning.
+
+Sentence Transformers generate embeddings for Sentences and paragraphs.
+
+A vector database stores embeddings and retrieves similar vectors using semantic similarity search.
+
+ChromaDB is an open-source vector database designed for AI application.
+
+
+Retrival-Augmented Generation(RAG) combines document Retrival with Large Language Models to improve answer quality.
+
+Prompt Engineering is the practice of designing prompts that guide the LLM toward better responses.
+
+Transformers use self-attention mechanisms to understand relationships between words.
+
+Semantic search retrieves information based on meaning instead of exact keyword matching.

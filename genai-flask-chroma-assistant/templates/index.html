@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenAI Knowledge Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>GenAI Knowledge Assistant</h1>
+        <form method="POST">
+            <label>Ask a Question</label>
+            <textarea
+                name = "question"
+                rows="5"
+                placeholder="Enter your question here..."
+                required>{{ question }}</textarea>
+            <br><br>
+            <button type="submit">
+                Ask
+            </button>
+        </form>
+        {% if answer %}
+        <hr>
+        <h2>Your Question</h2>
+        <div class="result">{{ question }}</div>
+        <h2>Retrieved Context</h2>
+        {% for doc in context %}
+        <div class="result">
+            <p>{{ doc }}</p>
+            <p>
+                <b>Similarity Distance:</b>
+                {{ distances[loop.index0] }}
+            </p>
+        </div>
+        {% endfor %}
+        <h2>Assistant Response</h2>
+        <div class="result">{{ answer }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>

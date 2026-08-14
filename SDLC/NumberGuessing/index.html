@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Number Guessing Game</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game-shell" aria-label="Number guessing game">
+    <header class="game-header">
+      <p class="eyebrow">Guess the hidden number</p>
+      <h1>Number Guessing Game</h1>
+      <p class="intro">Pick a number from 1 to 500 and see how quickly you can find the answer.</p>
+    </header>
+
+    <section class="stats" aria-label="Game stats">
+      <div class="stat-card">
+        <span class="stat-label">Attempts</span>
+        <strong id="attempts" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Range</span>
+        <strong class="stat-value">1 to 500</strong>
+      </div>
+    </section>
+
+    <!-- Use custom JavaScript validation so the feedback panel shows all input errors consistently. -->
+    <form id="guess-form" class="guess-form" novalidate>
+      <label for="guess-input">Enter your guess</label>
+      <div class="input-row">
+        <input
+          id="guess-input"
+          name="guess"
+          type="number"
+          min="1"
+          max="500"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="1-500"
+          required
+        />
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+
+    <section class="feedback-panel" aria-label="Game feedback">
+      <p id="message" class="message" role="status" aria-live="polite">Start guessing to reveal a clue.</p>
+      <p id="last-guess" class="subtext">No guesses yet.</p>
+    </section>
+
+    <div class="actions">
+      <button id="restart" class="secondary-btn" type="button">Play Again</button>
+    </div>
+  </main>
+</body>
+</html>

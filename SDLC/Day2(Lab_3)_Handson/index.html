@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Document metadata -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+
+  <!-- Google font for calculator UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Page wrapper used for centering layout -->
+  <main class="page">
+    <!-- Calculator container -->
+    <section class="calculator" aria-label="Basic calculator">
+      <!-- Display area: history (top) + current screen value (bottom) -->
+      <header class="display" role="status" aria-live="polite">
+        <div id="history" class="history"></div>
+        <div id="screen" class="screen">0</div>
+      </header>
+
+      <!-- Keypad: data-action and data-value drive JS behavior -->
+      <div class="keys" role="group" aria-label="Calculator keys">
+        <!-- Function keys -->
+        <button class="key key-fn" data-action="clear">AC</button>
+        <button class="key key-fn" data-action="delete">DEL</button>
+
+        <!-- Operator keys -->
+        <button class="key key-op" data-action="operator" data-value="/">/</button>
+        <button class="key key-op" data-action="operator" data-value="*">x</button>
+
+        <!-- Number keys -->
+        <button class="key" data-action="number" data-value="7">7</button>
+        <button class="key" data-action="number" data-value="8">8</button>
+        <button class="key" data-action="number" data-value="9">9</button>
+        <button class="key key-op" data-action="operator" data-value="-">-</button>
+
+        <button class="key" data-action="number" data-value="4">4</button>
+        <button class="key" data-action="number" data-value="5">5</button>
+        <button class="key" data-action="number" data-value="6">6</button>
+        <button class="key key-op" data-action="operator" data-value="+">+</button>
+
+        <button class="key" data-action="number" data-value="1">1</button>
+        <button class="key" data-action="number" data-value="2">2</button>
+        <button class="key" data-action="number" data-value="3">3</button>
+
+        <!-- Equals key spans two rows in CSS -->
+        <button class="key key-equals" data-action="equals">=</button>
+
+        <!-- Zero spans two columns in CSS + decimal input -->
+        <button class="key key-zero" data-action="number" data-value="0">0</button>
+        <button class="key" data-action="decimal" data-value=".">.</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reusable calculator core logic -->
+  <script src="assets/js/calculator-core.js"></script>
+
+  <!-- Calculator behavior -->
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
